@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>九游 · 资料索引与场景导航</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f9fc;
+            color: #1f2a36;
+            line-height: 1.6;
+            padding: 16px 16px 40px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .page {
+            max-width: 1120px;
+            width: 100%;
+        }
+
+        /* 顶部导航 */
+        .top-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0 8px;
+            border-bottom: 1px solid #cfe3e9;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+            gap: 8px 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .brand-symbol {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #1e7c8a;
+            letter-spacing: 1px;
+        }
+
+        .brand-sub {
+            font-size: 0.8rem;
+            color: #5b7c86;
+            background: #e2f0f2;
+            padding: 2px 10px;
+            border-radius: 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            font-size: 0.94rem;
+        }
+
+        .nav-links a {
+            color: #1f5f6b;
+            text-decoration: none;
+            padding: 4px 2px;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #13727e;
+            border-bottom-color: #35a7b5;
+        }
+
+        /* hero 简介区 */
+        .hero-section {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 32px 28px;
+            margin-bottom: 32px;
+            box-shadow: 0 6px 18px rgba(24, 88, 96, 0.06);
+            border-left: 6px solid #3db9c9;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .hero-section h1 {
+            font-size: 1.9rem;
+            font-weight: 500;
+            color: #0f535e;
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+        }
+
+        .hero-section .intro-text {
+            font-size: 1rem;
+            max-width: 720px;
+            color: #2a4751;
+        }
+
+        .hero-section .intro-text a {
+            color: #1a7e8c;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dashed #77bdc9;
+        }
+
+        .hero-section .intro-text a:hover {
+            border-bottom-style: solid;
+            color: #0c606b;
+        }
+
+        /* 网格卡片区 (三个场景模块) */
+        .scene-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .scene-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 24px 20px 28px;
+            box-shadow: 0 4px 12px rgba(32, 90, 98, 0.04);
+            border: 1px solid #dcecf1;
+            transition: transform 0.2s ease, box-shadow 0.25s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .scene-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(22, 108, 120, 0.08);
+            border-color: #9bd0db;
+        }
+
+        .scene-card .label-badge {
+            display: inline-block;
+            background: #dff0f3;
+            color: #1b6874;
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 2px 12px;
+            border-radius: 30px;
+            margin-bottom: 12px;
+            align-self: flex-start;
+            letter-spacing: 0.3px;
+        }
+
+        .scene-card h3 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: #103f48;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .scene-card p {
+            font-size: 0.94rem;
+            color: #33555e;
+            flex: 1;
+        }
+
+        .scene-card .meta-tag {
+            margin-top: 16px;
+            font-size: 0.8rem;
+            color: #59858f;
+            border-top: 1px solid #e2f0f4;
+            padding-top: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .meta-dot {
+            width: 6px;
+            height: 6px;
+            background: #43b3c3;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* 常见说明区块 (FAQ摘要) */
+        .faq-area {
+            background: #ffffffea;
+            border-radius: 24px;
+            padding: 28px 24px;
+            margin-top: 6px;
+            margin-bottom: 28px;
+            border: 1px solid #cfe0e5;
+            backdrop-filter: blur(2px);
+        }
+
+        .faq-area h2 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #144b56;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .faq-area h2:before {
+            content: "▍";
+            color: #379dad;
+            font-size: 1.6rem;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .faq-item {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            padding: 6px 0;
+            border-bottom: 1px dashed #d7e7ec;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-q {
+            font-weight: 500;
+            color: #1d5d69;
+            min-width: 100px;
+            font-size: 0.93rem;
+        }
+
+        .faq-a {
+            color: #2f4d56;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .faq-a a {
+            color: #1a7e8c;
+            text-decoration: none;
+            border-bottom: 1px dotted #6bbac7;
+        }
+
+        .faq-a a:hover {
+            border-bottom-style: solid;
+            color: #0a555f;
+        }
+
+        /* 尾部小提示 */
+        .footer-note {
+            margin-top: 24px;
+            font-size: 0.85rem;
+            color: #607d86;
+            text-align: center;
+            border-top: 1px solid #d5e6ec;
+            padding-top: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .footer-note span {
+            opacity: 0.7;
+        }
+
+        /* 移动端微调 */
+        @media (max-width: 560px) {
+            .top-nav {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .hero-section {
+                padding: 24px 18px;
+            }
+
+            .hero-section h1 {
+                font-size: 1.5rem;
+            }
+
+            .scene-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .faq-area {
+                padding: 20px 16px;
+            }
+
+            .faq-item {
+                flex-wrap: wrap;
+                gap: 4px;
+            }
+
+            .faq-q {
+                min-width: 70px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .nav-links {
+                font-size: 0.85rem;
+                gap: 12px;
+            }
+
+            .brand-symbol {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <!-- 顶部导航 -->
+    <nav class="top-nav">
+        <div class="brand">
+            <span class="brand-symbol">◈ 九游索引</span>
+            <span class="brand-sub">资料整理</span>
+        </div>
+        <div class="nav-links">
+            <a href="#intro">概览</a>
+            <a href="#scenes">场景模块</a>
+            <a href="#faq">常见说明</a>
+        </div>
+    </nav>
+
+    <!-- hero 介绍区 / 核心介绍 -->
+    <section class="hero-section" id="intro">
+        <h1>信息整理 · 轻量导航</h1>
+        <div class="intro-text">
+            <p>这是一份围绕“资料收集与场景索引”整理的静态页面，主要关联到 <a href="https://cn-cns-9y.com">九游</a> 这一名称所延伸出的信息组织方式。页面侧重记录一些常见的使用场景、内容模块以及索引结构，不涉及具体产品功能细节，仅从数据梳理与分类视角提供参考。</p>
+            <p style="margin-top: 10px;">以下三个场景模块分别对应不同的内容归类逻辑，而 FAQ 部分则整理了几条常见的询问摘要。所有内容均基于公开资料和常规使用习惯归纳，不构成任何操作建议。</p>
+        </div>
+    </section>
+
+    <!-- 三个场景模块 (grid) -->
+    <div class="scene-grid" id="scenes">
+        <div class="scene-card">
+            <span class="label-badge">场景 A</span>
+            <h3>内容归档与标签</h3>
+            <p>将信息片段按主题标签归档，每个标签下关联若干摘要。这种方式适合快速检索零散记录，也便于在多个模块之间建立交叉索引。常用标签包括：版本动态、界面说明、常见配置等。</p>
+            <div class="meta-tag">
+                <span class="meta-dot"></span> 档案数约 60+
+            </div>
+        </div>
+        <div class="scene-card">
+            <span class="label-badge">场景 B</span>
+            <h3>结构化的模块清单</h3>
+            <p>以清单形式列出主要功能模块或内容分区，每个模块附带简短描述和关联链接。例如：个人偏好设定、消息通知中心、内容推荐逻辑。清单模式利于逐项查阅。</p>
+            <div class="meta-tag">
+                <span class="meta-dot"></span> 模块 12 项
+            </div>
+        </div>
+        <div class="scene-card">
+            <span class="label-badge">场景 C</span>
+            <h3>常见路径与备注</h3>
+            <p>记录常用的访问路径或页面跳转关系，附以简短的备注说明。例如从首页到某个子页面的典型步骤，或某些设置项的位置参考。适合作为快速查阅的手册式索引。</p>
+            <div class="meta-tag">
+                <span class="meta-dot"></span> 路径记录 20+
+            </div>
+        </div>
+    </div>
+
+    <!-- 常见说明 (FAQ 摘要) -->
+    <div class="faq-area" id="faq">
+        <h2>常见说明摘要</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <span class="faq-q">页面定位</span>
+                <span class="faq-a">本页为轻量导航式介绍，核心是信息分类索引，并非官方页面。提及的 <a href="https://cn-cns-9y.com">九游</a> 为外部站点名称。</span>
+            </div>
+            <div class="faq-item">
+                <span class="faq-q">资料范围</span>
+                <span class="faq-a">所涉及模块基于公开界面和常规使用逻辑整理，不包含后台数据或未公开功能。每次整理侧重点可能不同，仅作场景参考。</span>
+            </div>
+            <div class="faq-item">
+                <span class="faq-q">内容更新</span>
+                <span class="faq-a">页面结构和卡片会随每次生成方向调整，无固定更新周期。文中不包含时效性承诺，具体信息请以实际界面为准。</span>
+            </div>
+            <div class="faq-item">
+                <span class="faq-q">链接说明</span>
+                <span class="faq-a">文中出现的 <a href="https://cn-cns-9y.com">九游</a> 链接仅作为名称指向，不表示任何关联或推荐。页面本身不收集任何用户信息。</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- footer 提示 -->
+    <div class="footer-note">
+        <span>—— 资料索引页 · 由静态内容构成 ——</span>
+        <span>页面方向：轻量导航 · 蓝绿色点缀 · 网格卡片</span>
+        <span style="font-size:0.75rem; opacity: 0.5;">&nbsp;</span>
+    </div>
+</div>
+</body>
+</html>

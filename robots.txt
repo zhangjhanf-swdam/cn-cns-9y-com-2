@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://zhangjhanf-swdam.github.io/cn-cns-9y-com-2/sitemap.xml
